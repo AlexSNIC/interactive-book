@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Euclid's Elements Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">EUCLID'S ELEMENTS / BOOK I</p>
+        <h1>Proof Explorer</h1>
+      </div>
+      <span class="iteration-badge">Iteration 1</span>
+    </header>
+
+    <main class="workspace">
+      <aside class="master-panel" aria-label="Proof dependency map">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">DEPENDENCY MAP</p>
+            <h2>Construction tree</h2>
+          </div>
+        </div>
+        <label class="search-box" for="proof-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="proof-search" type="search" placeholder="Find a proposition" autocomplete="off" />
+        </label>
+        <div id="proof-tree" class="proof-tree" role="tree"></div>
+      </aside>
+
+      <section class="detail-panel" aria-live="polite">
+        <div class="detail-toolbar">
+          <div>
+            <p id="detail-type" class="panel-kicker">PROPOSITION I.1</p>
+            <h2 id="detail-title">Equilateral triangle</h2>
+          </div>
+          <button id="reset-button" class="icon-button" type="button" title="Reset animation">↺</button>
+        </div>
+
+        <div class="animation-card">
+          <svg id="proof-stage" viewBox="0 0 700 360" role="img" aria-label="Geometric proof diagram">
+            <line id="base-line" x1="205" y1="270" x2="495" y2="270" />
+            <circle id="left-circle" cx="205" cy="270" r="145" />
+            <circle id="right-circle" cx="495" cy="270" r="145" />
+            <circle id="point-a" cx="205" cy="270" r="7" />
+            <circle id="point-b" cx="495" cy="270" r="7" />
+            <circle id="point-c" cx="350" cy="144" r="7" />
+            <line id="side-left" x1="205" y1="270" x2="350" y2="144" />
+            <line id="side-right" x1="495" y1="270" x2="350" y2="144" />
+            <text x="186" y="292">A</text>
+            <text x="500" y="292">B</text>
+            <text x="344" y="128">C</text>
+          </svg>
+        </div>
+
+        <div class="proof-bottom">
+          <div class="step-description">
+            <p id="step-count">STEP 1 OF 4</p>
+            <h3 id="step-title">Draw the given segment</h3>
+            <p id="step-text">Begin with the segment AB.</p>
+          </div>
+          <div class="step-controls">
+            <button id="previous-button" class="control-button secondary" type="button">Previous</button>
+            <button id="next-button" class="control-button" type="button">Next step</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/domain/proof.js"></script>
+    <script src="js/data/proof-repository.js"></script>
+    <script src="js/application/proof-service.js"></script>
+    <script src="js/presentation/proof-explorer.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
